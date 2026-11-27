@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { CalendarDays, Clock3, Loader2, MapPin, Sparkles, Users } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ChristmasMenuPromo from "@/components/sections/ChristmasMenuPromo";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/lib/i18n";
 import { api, type EventReservationPaymentData, type OpenDate } from "@/lib/api";
@@ -277,6 +278,9 @@ const UpcomingEvents = () => {
       <div className="min-h-screen bg-background">
         <Header />
         <main className="pt-28 pb-20">
+          <div className="mx-auto mb-8 max-w-5xl px-6">
+            <ChristmasMenuPromo card />
+          </div>
           <div className="container mx-auto px-6 text-center">
             <Loader2 className="mx-auto animate-spin text-primary" size={42} />
           </div>
@@ -327,6 +331,7 @@ const UpcomingEvents = () => {
           />
 
           <div className="max-w-5xl mx-auto space-y-8">
+            <ChristmasMenuPromo card />
             {eventCards.map((eventCard, index) => (
               <motion.article
                 key={`${eventCard.title}-${index}`}
