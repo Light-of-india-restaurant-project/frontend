@@ -4,6 +4,15 @@ export const christmasMenuDates = {
   nl: "25–30 december 2026",
 };
 
+export const christmasReservationDateKeys = [
+  "2026-12-25",
+  "2026-12-26",
+  "2026-12-27",
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+] as const;
+
 const dishes = {
   "Samundri King Prawn": {
     name: "Samundri King Prawn",

@@ -35,7 +35,7 @@ export default function ChristmasMenu() {
                   : "Choose from three Christmas menus at Light of India in Rotterdam."}
               </p>
               <Link
-                to="/#reservation"
+                to="/?reservationType=christmas#reservation"
                 className="mt-6 inline-flex min-h-11 items-center rounded-md bg-[#f4cc78] px-5 font-semibold text-[#201610] hover:bg-[#ffdc95]"
               >
                 {isDutch ? "Reserveer een tafel" : "Reserve a table"}

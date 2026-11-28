@@ -234,6 +234,7 @@ export interface SimpleReservationData {
   numberOfGuests: number;
   reservationDate: string;
   reservationTime: string;
+  reservationType?: 'regular' | 'christmas';
   website?: string;
   guardToken?: string;
   guardStartedAt?: number;

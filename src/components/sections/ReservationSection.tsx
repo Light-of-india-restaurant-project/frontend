@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { Calendar, Users, Check, AlertCircle, Loader2, User, Mail, Phone, Clock } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/lib/i18n";
 import { api, SimpleReservationData, OpenDate } from "@/lib/api";
+import { christmasReservationDateKeys } from "@/lib/christmasMenus";
 import { useToast } from "@/hooks/use-toast";
 
 // Time slots from 16:00 to 21:45 in 15-minute intervals
@@ -18,6 +20,9 @@ const TIME_SLOTS = [
 const ReservationSection = () => {
   const { t, language } = useLanguage();
   const { toast } = useToast();
+  const location = useLocation();
+  const isChristmasReservation =
+    new URLSearchParams(location.search).get("reservationType")?.toLowerCase() === "christmas";
 
   const isDuplicateReservationError = (message: string): boolean => {
     const normalized = message.toLowerCase();
@@ -74,6 +79,25 @@ const ReservationSection = () => {
 
   // Fetch open dates on mount
   useEffect(() => {
+    if (isChristmasReservation) {
+      const christmasOpenDates: OpenDate[] = christmasReservationDateKeys.map((date) => {
+        const dayName = new Date(`${date}T00:00:00`)
+          .toLocaleDateString("en-US", { weekday: "long" })
+          .toLowerCase();
+
+        return {
+          date,
+          dayName,
+          isOpen: true,
+          closureReason: null,
+        };
+      });
+
+      setOpenDates(christmasOpenDates);
+      setIsLoadingDates(false);
+      return;
+    }
+
     const fetchOpenDates = async () => {
       setIsLoadingDates(true);
       try {
@@ -93,7 +117,7 @@ const ReservationSection = () => {
       }
     };
     fetchOpenDates();
-  }, [language, toast]);
+  }, [isChristmasReservation, language, toast]);
 
   useEffect(() => {
     const bootstrapGuard = async () => {
@@ -128,6 +152,7 @@ const ReservationSection = () => {
         numberOfGuests: parseInt(formData.numberOfGuests, 10),
         reservationDate: formData.reservationDate,
         reservationTime: formData.reservationTime,
+        reservationType: isChristmasReservation ? "christmas" : "regular",
         website: formData.website,
         guardToken,
         guardStartedAt,
@@ -137,10 +162,20 @@ const ReservationSection = () => {
 
       setIsSuccess(true);
       toast({
-        title: language === "nl" ? "Reserveringsverzoek verzonden!" : "Reservation request sent!",
-        description: language === "nl" 
-          ? "We nemen zo snel mogelijk contact met u op om uw reservering te bevestigen." 
-          : "We will contact you soon to confirm your reservation.",
+        title: isChristmasReservation
+          ? language === "nl"
+            ? "Kerstreservering bevestigd!"
+            : "Christmas reservation confirmed!"
+          : language === "nl"
+            ? "Reserveringsverzoek verzonden!"
+            : "Reservation request sent!",
+        description: language === "nl"
+          ? isChristmasReservation
+            ? "Uw reservering voor het kerstdiner is bevestigd."
+            : "We nemen zo snel mogelijk contact met u op om uw reservering te bevestigen."
+          : isChristmasReservation
+            ? "Your Christmas Dinner reservation is confirmed."
+            : "We will contact you soon to confirm your reservation.",
         duration: 10000,
       });
 
@@ -201,6 +236,21 @@ const ReservationSection = () => {
     return `${displayDay}, ${dateFormatted}`;
   };
 
+  const formatSelectedDateForConfirmation = (dateStr: string): string => {
+    if (!dateStr) return "";
+    const parsed = new Date(`${dateStr}T00:00:00`);
+    if (Number.isNaN(parsed.getTime())) {
+      return dateStr;
+    }
+
+    return parsed.toLocaleDateString(language === "nl" ? "nl-NL" : "en-GB", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    });
+  };
+
   // Guest options (1-10)
   const guestOptions = Array.from({ length: 10 }, (_, i) => i + 1);
 
@@ -219,12 +269,22 @@ const ReservationSection = () => {
                 <Check size={32} className="text-green-400" />
               </div>
               <h3 className="font-display text-2xl mb-4">
-                {language === "nl" ? "Verzoek verzonden!" : "Request Sent!"}
+                {isChristmasReservation
+                  ? language === "nl"
+                    ? "Kerstreservering bevestigd!"
+                    : "Christmas Reservation Confirmed!"
+                  : language === "nl"
+                    ? "Verzoek verzonden!"
+                    : "Request Sent!"}
               </h3>
               <p className="font-serif text-cream/80 mb-4">
-                {language === "nl" 
-                  ? "We hebben uw reserveringsverzoek ontvangen. We nemen zo snel mogelijk contact met u op om uw reservering te bevestigen." 
-                  : "We have received your reservation request. We will contact you soon to confirm your reservation."}
+                {isChristmasReservation
+                  ? language === "nl"
+                    ? `Uw reservering is bevestigd. U wordt verwacht om ${formData.reservationTime} op ${formatSelectedDateForConfirmation(formData.reservationDate)} voor het KERSTDINER.`
+                    : `Your reservation is confirmed. You will be expected at ${formData.reservationTime} on ${formatSelectedDateForConfirmation(formData.reservationDate)} for CHRISTMAS DINNER.`
+                  : language === "nl"
+                    ? "We hebben uw reserveringsverzoek ontvangen. We nemen zo snel mogelijk contact met u op om uw reservering te bevestigen."
+                    : "We have received your reservation request. We will contact you soon to confirm your reservation."}
               </p>
             </div>
           ) : todayClosureReason ? (
