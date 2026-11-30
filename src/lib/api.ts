@@ -111,8 +111,10 @@ export const api = {
   // Upcoming Events
   getEventSettings: () =>
     apiFetch<EventSettingsResponse>(apiConfig.endpoints.eventSettings),
-  getEventOpenDates: () =>
-    apiFetch<SimpleReservationOpenDatesResponse>(apiConfig.endpoints.eventOpenDates),
+  getEventOpenDates: (eventKey: 'primary' | 'secondary' = 'primary') =>
+    apiFetch<SimpleReservationOpenDatesResponse>(
+      `${apiConfig.endpoints.eventOpenDates}?eventKey=${encodeURIComponent(eventKey)}`,
+    ),
   initiateEventPayment: (data: EventReservationPaymentData) =>
     apiFetch<EventPaymentInitiateResponse>(apiConfig.endpoints.eventPaymentInitiate, {
       method: "POST",

@@ -127,9 +127,8 @@ const UpcomingEvents = () => {
     const loadData = async () => {
       setIsLoading(true);
       try {
-        const [settingsRes, datesRes] = await Promise.all([api.getEventSettings(), api.getEventOpenDates()]);
+        const settingsRes = await api.getEventSettings();
         setEventSettings(settingsRes.data);
-        setOpenDates(datesRes.data);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load event data");
       } finally {
@@ -139,6 +138,27 @@ const UpcomingEvents = () => {
 
     loadData();
   }, []);
+
+  const selectedEventKey = formData.selectedEventKey || 'primary';
+
+  useEffect(() => {
+    let cancelled = false;
+
+    api
+      .getEventOpenDates(selectedEventKey)
+      .then((datesRes) => {
+        if (cancelled) return;
+        setOpenDates(datesRes.data);
+        setFormData((prev) => ({ ...prev, reservationDate: "" }));
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : "Failed to load event dates");
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedEventKey]);
 
   const selectedDateClosureReason = useMemo(() => {
     const match = openDates.find((entry) => toDateKey(entry.date) === formData.reservationDate);
