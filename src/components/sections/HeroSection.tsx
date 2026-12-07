@@ -1,8 +1,14 @@
 import Logo from "@/components/Logo";
 import { useLanguage } from "@/lib/i18n";
+import { christmasMenuPath } from "@/lib/christmasMenus";
 
 const HeroSection = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const now = new Date();
+  const showChristmasCta = !(
+    now.getFullYear() > 2026 ||
+    (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 31)
+  );
 
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
@@ -22,7 +28,17 @@ const HeroSection = () => {
 
       <div className="container mx-auto px-6 text-center relative z-10">
         <div className="mb-8 animate-fade-in" style={{ filter: 'drop-shadow(0 0 12px hsla(43, 74%, 49%, 0.5)) drop-shadow(0 0 4px hsla(40, 33%, 96%, 0.3))' }}>
-          <Logo variant="image" size="lg" className="mx-auto h-32 md:h-48" />
+          {showChristmasCta ? (
+            <a
+              href={christmasMenuPath}
+              className="inline-block font-display text-3xl font-bold tracking-wide text-secondary no-underline transition-all duration-200 hover:scale-[1.02] hover:text-[#ffdc95] hover:no-underline md:text-5xl"
+              aria-label={language === "nl" ? "Boek uw kerstdiner" : "Book your Christmas dinner"}
+            >
+              {language === "nl" ? "Boek uw kerstdiner" : "Book Your Christmas Dinner"}
+            </a>
+          ) : (
+            <Logo variant="image" size="lg" className="mx-auto h-32 md:h-48" />
+          )}
         </div>
         
         <p
