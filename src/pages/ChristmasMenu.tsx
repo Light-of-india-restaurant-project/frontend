@@ -49,7 +49,7 @@ export default function ChristmasMenu() {
               </p>
             </div>
             <img
-              src="/christmas-menu/greeting.jpeg"
+              src="/christmas-assets/greeting.jpeg"
               alt={isDutch ? "Kerstgroet van Light of India" : "Christmas greeting from Light of India"}
               width={1080}
               height={1096}
@@ -105,7 +105,7 @@ export default function ChristmasMenu() {
                   </div>
                 </details>
                 <a
-                  href={`/christmas-menu/menu-${number}.jpeg`}
+                  href={`/christmas-assets/menu-${number}.jpeg`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4 hover:no-underline"
