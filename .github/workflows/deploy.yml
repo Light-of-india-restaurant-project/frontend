@@ -44,6 +44,15 @@ jobs:
           target: "/tmp/frontend-deploy"
           strip_components: 1
 
+      - name: SCP nginx config to VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: "nginx.conf"
+          target: "/tmp/frontend-nginx"
+
       - name: Copy into container and reload
         uses: appleboy/ssh-action@v1.0.3
         with:
@@ -51,8 +60,13 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
+            set -e
+            docker cp /tmp/frontend-nginx/nginx.conf light-of-india-frontend:/etc/nginx/conf.d/default.conf
+            docker exec light-of-india-frontend nginx -t
+            # docker cp merges, so clear stale files (e.g. old folders shadowing SPA routes)
+            docker exec light-of-india-frontend sh -c 'rm -rf /usr/share/nginx/html/*'
             docker cp /tmp/frontend-deploy/. light-of-india-frontend:/usr/share/nginx/html/
             docker exec light-of-india-frontend nginx -s reload
-            rm -rf /tmp/frontend-deploy
+            rm -rf /tmp/frontend-deploy /tmp/frontend-nginx
             echo "✅ Frontend deployed to https://lightofindia.nl"
 
