@@ -1,4 +1,5 @@
 import Logo from "@/components/Logo";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/lib/i18n";
 import { christmasMenuPath } from "@/lib/christmasMenus";
 
@@ -29,13 +30,13 @@ const HeroSection = () => {
       <div className="container mx-auto px-6 text-center relative z-10">
         <div className="mb-8 animate-fade-in" style={{ filter: 'drop-shadow(0 0 12px hsla(43, 74%, 49%, 0.5)) drop-shadow(0 0 4px hsla(40, 33%, 96%, 0.3))' }}>
           {showChristmasCta ? (
-            <a
-              href={christmasMenuPath}
+            <Link
+              to={christmasMenuPath}
               className="inline-block font-display text-3xl font-bold tracking-wide text-secondary no-underline transition-all duration-200 hover:scale-[1.02] hover:text-[#ffdc95] hover:no-underline md:text-5xl"
               aria-label={language === "nl" ? "Boek uw kerstdiner" : "Book your Christmas dinner"}
             >
               {language === "nl" ? "Boek uw kerstdiner" : "Book Your Christmas Dinner"}
-            </a>
+            </Link>
           ) : (
             <Logo variant="image" size="lg" className="mx-auto h-32 md:h-48" />
           )}
