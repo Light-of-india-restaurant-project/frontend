@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { useLanguage } from "@/lib/i18n";
 import { api, SimpleReservationData, OpenDate } from "@/lib/api";
-import { christmasReservationDateKeys } from "@/lib/christmasMenus";
+import { christmasFullyReservedDateKeys, christmasReservationDateKeys } from "@/lib/christmasMenus";
 import { useToast } from "@/hooks/use-toast";
 
 // Time slots from 16:00 to 21:45 in 15-minute intervals
@@ -88,7 +88,7 @@ const ReservationSection = () => {
         return {
           date,
           dayName,
-          isOpen: true,
+          isOpen: !christmasFullyReservedDateKeys.includes(date),
           closureReason: null,
         };
       });

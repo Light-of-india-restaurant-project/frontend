@@ -97,12 +97,6 @@ const Header = () => {
             {t("nav.upcomingEvents")}
           </a>
 
-          <a
-            href="/desi-nashta-brunch"
-            className="nav-link font-serif text-lg 2xl:text-xl"
-          >
-            {t("nav.nashtaBrunch")}
-          </a>
           
           {/* Services Dropdown */}
           <div className="relative" ref={servicesMenuRef}>
@@ -220,13 +214,6 @@ const Header = () => {
               {t("nav.upcomingEvents")}
             </a>
 
-            <a
-              href="/desi-nashta-brunch"
-              className="text-foreground/80 hover:text-primary transition-colors font-serif text-lg py-2"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t("nav.nashtaBrunch")}
-            </a>
             
             {/* Mobile Services Section */}
             <div className="border-t border-border pt-4 mt-2">

@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import { PageTransition } from "./PageTransition";
 import Index from "@/pages/Index";
@@ -20,7 +20,6 @@ import CateringSuccess from "@/pages/CateringSuccess";
 import Specials from "@/pages/Specials";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
-import DesiNashtaBrunch from "@/pages/DesiNashtaBrunch";
 import UpcomingEvents from "@/pages/UpcomingEvents";
 import ChristmasMenu from "@/pages/ChristmasMenu";
 import { christmasMenuPath } from "@/lib/christmasMenus";
@@ -189,11 +188,7 @@ export const AnimatedRoutes = () => {
 
         <Route
           path="/desi-nashta-brunch"
-          element={
-            <PageTransition>
-              <DesiNashtaBrunch />
-            </PageTransition>
-          }
+          element={<Navigate to="/" replace />}
         />
 
         <Route

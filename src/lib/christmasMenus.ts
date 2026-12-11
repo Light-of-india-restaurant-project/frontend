@@ -13,6 +13,8 @@ export const christmasReservationDateKeys = [
   "2026-12-30",
 ] as const;
 
+export const christmasFullyReservedDateKeys: readonly string[] = ["2026-12-25"];
+
 const dishes = {
   "Samundri King Prawn": {
     name: "Samundri King Prawn",
